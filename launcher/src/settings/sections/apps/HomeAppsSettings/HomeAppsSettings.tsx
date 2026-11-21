@@ -21,8 +21,8 @@ export const HomeAppsSettings = ({ home, apps, actions, describeApp, fireplaceId
   const { t } = useTranslation();
   return (
     <SettingsSection title={t("apps.show")} description={t("apps.hint")}>
+      {/* Apps come first so OK on the first tile adds to Home; the store only installs new apps. */}
       <div id="all-apps" class={styles.grid}>
-        <AppStoreOption onSelect={actions.openStore} />
         <FireplaceOption
           id={fireplaceId}
           selected={home.includes(fireplaceId)}
@@ -38,6 +38,7 @@ export const HomeAppsSettings = ({ home, apps, actions, describeApp, fireplaceId
             describeApp={describeApp}
           />
         ))}
+        <AppStoreOption onSelect={actions.openStore} />
       </div>
     </SettingsSection>
   );

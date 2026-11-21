@@ -53,7 +53,7 @@ test("Glass categories support D-pad, Back/Left, single focus plate, wallpaper b
   await expect(paneScroll).toHaveJSProperty("scrollTop", 0);
   await page.locator('[data-key="section:apps"]').click();
   await expect(paneScroll).toHaveJSProperty("scrollTop", 0);
-  await expect(page.locator("#editor [data-focused=true]")).toHaveAttribute("data-key", "add");
+  await expect(page.locator("#editor [data-focused=true]")).toHaveAttribute("data-key", /^app:/);
   expect(await paneScroll.evaluate(scrollToEnd)).toBeGreaterThan(0);
   await page.keyboard.press("Escape");
   await page.keyboard.press("ArrowRight");
