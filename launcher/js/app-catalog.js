@@ -316,6 +316,28 @@ window.AeroTizen.catalog = {
       }
     },
     {
+      "key": "globoplay",
+      "name": "Globoplay",
+      "variants": [
+        {
+          "appId": "org.tizen.globoplayapp",
+          "storeId": "3202007021424",
+          "preloaded": true
+        }
+      ],
+      "legacy": {
+        "brandPrefixes": ["globoplay"]
+      },
+      "fallback": {
+        "background": "linear-gradient(135deg,#ff4a1c,#c4003f)",
+        "logo": null,
+        "logoColour": null,
+        "label": "globoplay",
+        "textColour": "#ffffff",
+        "useAppIcon": true
+      }
+    },
+    {
       "key": "tizenbrew",
       "name": "TizenBrew",
       "variants": [],

@@ -273,3 +273,20 @@ test("unavailable host status does not falsely reclaim a watched HbbTV app", asy
   assert.equal(watcher.request("/").seen, false);
   assert.deepEqual(watcher.launches, []);
 });
+
+test("Globoplay's preinstalled build is listed with the store apps", () => {
+  // IDs read from a Tizen 9 UN85CU8000 on 2026-11-21; system apps stay out.
+  const installed = [
+    { id: "org.tizen.globoplayapp", packageId: "org.tizen.globoplayapp", name: "globoplay", show: true },
+    { id: "pZAXcloxTr.Sbt", packageId: "pZAXcloxTr", name: "+SBT", show: true },
+    { id: "com.samsung.tv.gallery", packageId: "com.samsung.tv.gallery", name: "Gallery", show: true },
+    { id: "org.tizen.browser", packageId: "org.tizen.browser", name: "Browser", show: true },
+  ];
+  const { A } = appHarness([], { installed });
+  A.apps.load(() => {});
+  assert.deepEqual(
+    plain(A.apps.all).map((app) => app.id),
+    ["pZAXcloxTr.Sbt", "org.tizen.globoplayapp"],
+  );
+  assert.ok(plain(A.apps.realIds).includes("3202007021424"));
+});
